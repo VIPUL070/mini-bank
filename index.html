@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- NAV Section -->
+        <div class="nav-section">
+            <div class="nav-content">
+                <div class="user-section">
+                    <span class="change-login">Login to get started</span>
+                    <input type="text" class="user-input" placeholder="User">
+                    <input type="password" class="user-pass" placeholder="Pin">
+                    <button class="nav-arrow">→</button>
+                </div>
+
+                <div class="user-details">
+                    <p>user1 : Vipul</p>
+                    <p>pin : 1234</p>
+                    <p>user2 : Dhruv</p>
+                    <p>pin : 5678</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Container -->
+        <div class="main-container">
+            <div class="main-content">
+                <!-- Left Section -->
+                <div class="left-section">
+                    <!-- Current Balance -->
+                    <div class="current-balance">
+                        <div class="balance-title">Current Balance</div>
+                        <div class="balance-amount">$200,000</div>
+                        <div class="balance-date"> As of <span id="date"></span> , <span id="time"></span></div>
+                    </div>
+
+                    <!-- Transaction Details -->
+                    <div class="transaction-details">
+                        <div class="section-title">Transaction details</div>
+
+                        <div class="transaction-item">
+                            <div class="td">
+                                <div class="transaction-type">DEPOSIT</div>
+                                <div class="transaction-date" style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Aug 30, 2025 -
+                                    2:30 PM</div>
+                            </div>
+                            <div class="transaction-amount">+$5,000</div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- Vertical Divider -->
+                <div class="divider"></div>
+
+                <!-- Right Section -->
+                <div class="right-section">
+                    <!-- Actions Grid -->
+                    <div class="actions-grid">
+                        <!-- Transfer Money -->
+                        <div class="action-card">
+                            <div class="card-content">
+                                <div class="card-title">Transfer money</div>
+                                <div class="card-inputs">
+                                    <input type="text" class="card-input card" placeholder="transfer to">
+                                    <input type="number" class="card-amount card" placeholder="amount">
+                                </div>
+                            </div>
+                            <button class="card-arrow trans">→</button>
+                        </div>
+
+                        <!-- Take Loan -->
+                        <div class="action-card">
+                            <div class="card-content">
+                                <div class="card-title">Take loan</div>
+                                <div class="card-inputs">
+                                    <input type="number" class="loan-amount card" placeholder="amount">
+                                </div>
+                            </div>
+                            <button class="card-arrow loans">→</button>
+                        </div>
+
+                        <!-- Close Account -->
+                        <div class="action-card">
+                            <div class="card-content">
+                                <div class="card-title">Close account</div>
+                                <div class="card-inputs">
+                                    <input type="text" class="close-input card" placeholder="user">
+                                    <input type="password" class="close-pass card" placeholder="pass">
+                                </div>
+                            </div>
+                            <button class="card-arrow closing">→</button>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Stats -->
+                    <div class="bottom-stats">
+                        <div class="stat-item">
+                            <div class="stat-title">Money In</div>
+                            <div class="stat-value positive">+$23,750</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-title">Money Out</div>
+                            <div class="stat-value negative">-$4,250</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-title">Timeout</div>
+                            <div class="stat-value"><span id="minutes">05</span>:<span id="seconds">00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="js/script.js"></script>
+
+</html>
