@@ -4,14 +4,12 @@ let user1 = {
     username: "Vipul",
     pin: 1234,
     movements: [500, 3750, -2500, 15000, -1250, -5000],
-    movementsDate: ['2019-11-18T21:31:17.178Z', '2022-03-22T07:42:02.383Z', '2022-03-27T09:15:04.904Z', '2022-03-28T10:17:24.185Z', '2022-03-29T14:11:59.604Z', '2022-03-31T17:01:17.194Z', '2022-04-01T23:36:17.929Z', '2022-04-02T10:20:00.790Z']
 };
 
 let user2 = {
     username: "Dhruv",
     pin: 5678,
     movements: [800, 1750, -500, 10000, -1950, -2000],
-    movementsDate: ['2019-11-18T21:31:17.178Z', '2022-03-22T07:42:02.383Z', '2022-03-27T09:15:04.904Z', '2022-03-28T10:17:24.185Z', '2022-03-29T14:11:59.604Z', '2022-03-31T17:01:17.194Z', '2022-04-01T23:36:17.929Z', '2022-04-02T10:20:00.790Z']
 };
 
 let date = document.getElementById("date")
@@ -32,6 +30,8 @@ let currUser = null;
 
 let loanBtn = document.querySelector(".loans")
 let closeBtn = document.querySelector(".closing")
+let transferBtn = document.querySelector(".trans")
+
 let flag = true;
 let sortBtn = document.querySelector(".sort-btn")
 
@@ -131,7 +131,37 @@ function displayTransaction(user, sorted = false) {
     });
 }
 
-function transfer() {
+function transfer(user) {
+    let transferAmt = document.querySelector(".card-amount")
+    let transferInput = document.querySelector(".card-input")
+    let recipient = null;
+    let balance = Number(balanceAmount.textContent);
+
+    if(!transferAmt.value || transferAmt.value <= 0 || transferAmt.value > balance){
+        return alert("Enter valid amount");
+    }
+
+    if(!transferInput.value || transferInput.value == user.username){
+        return alert("Enter valid username");
+    }
+    
+    if(transferInput.value == user1.username && user1 != user){
+        recipient = user1
+    }else if(transferInput.value == user2.username && user2 != user){
+        recipient = user2
+    }
+    
+    if(!recipient){
+        return alert("No valid recipient")
+    }
+
+    user.movements.push(Number(-transferAmt.value));
+    recipient.movements.push(Number(transferAmt.value));
+
+    updateUI(user);
+
+    transferAmt.value =""
+    transferInput.value =""
 
 }
 
@@ -139,13 +169,10 @@ function takeLoan(user) {
     let loanAmt = Number(document.querySelector(".loan-amount").value)
     if (!loanAmt || loanAmt <= 0) return alert("Enter a valid loan amount");
 
-    // Add loan amount to user's movements
     user.movements.push(loanAmt);
 
-    // Update balance and display for this user
     updateUI(user);
     
-    // Clear the loan input
     document.querySelector(".loan-amount").value = "";
     
     return loanAmt;
@@ -212,6 +239,10 @@ function countdown() {
             currentSeconds--;
             updateDisplay(); 
         } else {
+            main.style.opacity = "0";
+            userDetails.style.opacity = "1"
+            userDetails.style.height = "auto"
+            wlc.textContent = "Login to get started"
             clearInterval(countdownInterval);
         }
     }, 1000);
@@ -255,6 +286,13 @@ sortBtn.addEventListener("click" , (e) => {
     }else{
         displayTransaction(currUser,false);
         flag=true;
+    }
+})
+
+transferBtn.addEventListener("click" , (e) => {
+    e.preventDefault();
+    if(currUser){
+        transfer(currUser);
     }
 })
 
