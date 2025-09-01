@@ -377,6 +377,9 @@ body {
     font-weight: 500;
 }
 
+.sort-btn{
+    cursor: pointer;
+}
 .stat-value {
     font-size: 1.25rem;
     font-weight: 600;
