@@ -555,9 +555,8 @@ body {
     }
 
     .transaction-details {
-        max-height: 20vh;
+        max-height: 40dvh;
         padding: 1rem;
-        margin-bottom: 2vh;
     }
 
     .section-title {
@@ -571,6 +570,7 @@ body {
     }
 
     .right-section {
+        margin-top: 3vh;
         gap: 1.5vh;
     }
 
@@ -723,7 +723,7 @@ body {
     }
 
     .transaction-details {
-        max-height: 18vh;
+        max-height: 30dvh;
         padding: 0.9rem;
         border-radius: 0.8rem;
         min-height: 15vh;
@@ -866,7 +866,7 @@ body {
     }
 
     .transaction-details {
-        max-height: 15vh;
+        max-height: 20dvh;
         min-height: 12vh;
     }
 
